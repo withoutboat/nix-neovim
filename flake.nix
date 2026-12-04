@@ -29,7 +29,7 @@
         let
           pkgs = import nixpkgs {
             inherit system;
-            config.allowUnfree = true;
+            config.allowUnfreePackages = [ "git-conflict.nvim" ];
           };
         in
         (nixvim.lib.evalNixvim {
@@ -45,7 +45,7 @@
         let
           pkgs = import nixpkgs {
             inherit system;
-            config.allowUnfree = true;
+            config.allowUnfreePackages = [ "git-conflict.nvim" ];
           };
         in
         (nixvim.lib.evalNixvim {
@@ -78,7 +78,11 @@
                 programs.nixvim = {
                   enable = lib.mkDefault true;
                   defaultEditor = lib.mkDefault true;
-                  nixpkgs.useGlobalPackages = lib.mkDefault true;
+                  # The plugin's unfree exception belongs to the Neovim package set.
+                  nixpkgs = {
+                    useGlobalPackages = lib.mkForce false;
+                    config.allowUnfreePackages = [ "git-conflict.nvim" ];
+                  };
                   imports = [
                     ./modules
                   ];
@@ -102,7 +106,11 @@
                 programs.nixvim = {
                   enable = lib.mkDefault true;
                   defaultEditor = lib.mkDefault true;
-                  nixpkgs.useGlobalPackages = lib.mkDefault true;
+                  # The plugin's unfree exception belongs to the Neovim package set.
+                  nixpkgs = {
+                    useGlobalPackages = lib.mkForce false;
+                    config.allowUnfreePackages = [ "git-conflict.nvim" ];
+                  };
                   imports = [
                     ./modules
                   ];
