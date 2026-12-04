@@ -29,6 +29,22 @@
         "copilot-language-server"
       ];
 
+      # nixpkgs' copilot.lua v3.0.4 source hash no longer matches the
+      # GitHub archive returned for its tag. Keep the package version while
+      # correcting the fixed-output source hash observed from that archive.
+      copilotLuaSourceOverlay = final: prev: {
+        vimPlugins = prev.vimPlugins // {
+          copilot-lua = prev.vimPlugins.copilot-lua.overrideAttrs (_: {
+            src = prev.fetchFromGitHub {
+              owner = "zbirenbaum";
+              repo = "copilot.lua";
+              tag = "v3.0.4";
+              hash = "sha256-kDQOm7/N6T7wOw1JlkcxNMnQrDE4oTRyGCZkvT8HZQw=";
+            };
+          });
+        };
+      };
+
       # Evaluates standalone nixvim package for a given system
       mkNixvimPackage =
         system:
@@ -36,6 +52,7 @@
           pkgs = import nixpkgs {
             inherit system;
             config.allowUnfreePackages = allowedUnfreePackages;
+            overlays = [ copilotLuaSourceOverlay ];
           };
         in
         (nixvim.lib.evalNixvim {
@@ -89,6 +106,7 @@
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
                     config.allowUnfreePackages = allowedUnfreePackages;
+                    overlays = [ copilotLuaSourceOverlay ];
                   };
                   imports = [
                     ./modules
@@ -118,6 +136,7 @@
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
                     config.allowUnfreePackages = allowedUnfreePackages;
+                    overlays = [ copilotLuaSourceOverlay ];
                   };
                   imports = [
                     ./modules
