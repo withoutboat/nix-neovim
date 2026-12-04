@@ -23,13 +23,19 @@
 
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
+      # Unfree packages explicitly required by this Neovim configuration.
+      allowedUnfreePackages = [
+        "git-conflict.nvim"
+        "copilot-language-server"
+      ];
+
       # Evaluates standalone nixvim package for a given system
       mkNixvimPackage =
         system:
         let
           pkgs = import nixpkgs {
             inherit system;
-            config.allowUnfreePackages = [ "git-conflict.nvim" ];
+            config.allowUnfreePackages = allowedUnfreePackages;
           };
         in
         (nixvim.lib.evalNixvim {
@@ -45,7 +51,7 @@
         let
           pkgs = import nixpkgs {
             inherit system;
-            config.allowUnfreePackages = [ "git-conflict.nvim" ];
+            config.allowUnfreePackages = allowedUnfreePackages;
           };
         in
         (nixvim.lib.evalNixvim {
@@ -78,10 +84,11 @@
                 programs.nixvim = {
                   enable = lib.mkDefault true;
                   defaultEditor = lib.mkDefault true;
-                  # The plugin's unfree exception belongs to the Neovim package set.
+                  # Keep the Neovim package set isolated, but allow only the
+                  # unfree packages explicitly required by this configuration.
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
-                    config.allowUnfreePackages = [ "git-conflict.nvim" ];
+                    config.allowUnfreePackages = allowedUnfreePackages;
                   };
                   imports = [
                     ./modules
@@ -95,7 +102,7 @@
       # Alias for modern Home Manager module convention
       homeModules.default = self.homeManagerModules.default;
 
-      # NixOS modules (for system-wide installation)
+      # NixOS modules
       nixosModules = {
         default =
           { lib, ... }:
@@ -106,10 +113,11 @@
                 programs.nixvim = {
                   enable = lib.mkDefault true;
                   defaultEditor = lib.mkDefault true;
-                  # The plugin's unfree exception belongs to the Neovim package set.
+                  # Keep the Neovim package set isolated, but allow only the
+                  # unfree packages explicitly required by this configuration.
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
-                    config.allowUnfreePackages = [ "git-conflict.nvim" ];
+                    config.allowUnfreePackages = allowedUnfreePackages;
                   };
                   imports = [
                     ./modules
