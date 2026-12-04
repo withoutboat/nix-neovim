@@ -29,17 +29,16 @@
         "copilot-language-server"
       ];
 
-      # nixpkgs' copilot.lua v3.0.4 source hash no longer matches the
-      # GitHub archive returned for its tag. Keep the package version while
-      # correcting the fixed-output source hash observed from that archive.
+      # Pin the latest copilot.lua release available in nixpkgs.
+      # Override nixpkgs' older plugin version with the current upstream release.
       copilotLuaSourceOverlay = final: prev: {
         vimPlugins = prev.vimPlugins // {
           copilot-lua = prev.vimPlugins.copilot-lua.overrideAttrs (_: {
             src = prev.fetchFromGitHub {
               owner = "zbirenbaum";
               repo = "copilot.lua";
-              tag = "v3.0.4";
-              hash = "sha256-kDQOm7/N6T7wOw1JlkcxNMnQrDE4oTRyGCZkvT8HZQw=";
+              tag = "v3.2.6";
+              hash = "sha256-yw3KrsbRPtdoaCZ6SUEjaKR5uo3f8gvDv22lqNmPCSs=";
             };
           });
         };
