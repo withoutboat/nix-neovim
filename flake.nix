@@ -29,6 +29,21 @@
         "copilot-language-server"
       ];
 
+      # Pin the latest copilot.lua release available in nixpkgs.
+      # Override nixpkgs' older plugin version with the current upstream release.
+      copilotLuaSourceOverlay = final: prev: {
+        vimPlugins = prev.vimPlugins // {
+          copilot-lua = prev.vimPlugins.copilot-lua.overrideAttrs (_: {
+            src = prev.fetchFromGitHub {
+              owner = "zbirenbaum";
+              repo = "copilot.lua";
+              tag = "v3.2.6";
+              hash = "sha256-yw3KrsbRPtdoaCZ6SUEjaKR5uo3f8gvDv22lqNmPCSs=";
+            };
+          });
+        };
+      };
+
       # Evaluates standalone nixvim package for a given system
       mkNixvimPackage =
         system:
@@ -36,6 +51,7 @@
           pkgs = import nixpkgs {
             inherit system;
             config.allowUnfreePackages = allowedUnfreePackages;
+            overlays = [ copilotLuaSourceOverlay ];
           };
         in
         (nixvim.lib.evalNixvim {
@@ -89,6 +105,7 @@
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
                     config.allowUnfreePackages = allowedUnfreePackages;
+                    overlays = [ copilotLuaSourceOverlay ];
                   };
                   imports = [
                     ./modules
@@ -118,6 +135,7 @@
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
                     config.allowUnfreePackages = allowedUnfreePackages;
+                    overlays = [ copilotLuaSourceOverlay ];
                   };
                   imports = [
                     ./modules
