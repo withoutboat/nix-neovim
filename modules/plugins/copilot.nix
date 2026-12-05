@@ -1,43 +1,48 @@
 { pkgs, ... }:
 
-# let
-#   copilotLua = pkgs.vimPlugins.copilot-lua.overrideAttrs (_: {
-#     version = "3.2.6";
-#     src = pkgs.fetchFromGitHub {
-#       owner = "zbirenbaum";
-#       repo = "copilot.lua";
-#       tag = "v3.2.6";
-#       hash = "sha256-yw3KrsbRPtdoaCZ6SUEjaKR5uo3f8gvDv22lqNmPCSs=";
-#     };
-#   });
-#{
+/*
+let
+  copilotLua = pkgs.vimPlugins.copilot-lua.overrideAttrs (_: {
+    version = "3.2.6";
+    src = pkgs.fetchFromGitHub {
+      owner = "zbirenbaum";
+      repo = "copilot.lua";
+      tag = "v3.2.6";
+      hash = "sha256-yw3KrsbRPtdoaCZ6SUEjaKR5uo3f8gvDv22lqNmPCSs=";
+    };
+  });
+in
+*/
+{
   plugins = {
-#     # GitHub Copilot (core & inline ghost text suggestions)
-#     copilot-lua = {
-#       enable = true;
-#       package = copilotLua;
-#       settings = {
-#         suggestion = {
-#           enabled = true;
-#           auto_trigger = true;
-#           hide_during_completion = true;
-#           debounce = 75;
-#           keymap = {
-#             accept = "<M-l>";
-#             accept_word = "<M-w>";
-#             accept_line = "<M-j>";
-#             next = "<M-n>";
-#             prev = "<M-p>";
-#             dismiss = "<C-]>";
-#           };
-#         };
-#         panel = {
-#           enabled = false;
-#         };
-#       };
-#     };
-#
-#    # GitHub Copilot Chat
+    /*
+    # GitHub Copilot (core & inline ghost text suggestions)
+    copilot-lua = {
+      enable = true;
+      package = copilotLua;
+      settings = {
+        suggestion = {
+          enabled = true;
+          auto_trigger = true;
+          hide_during_completion = true;
+          debounce = 75;
+          keymap = {
+            accept = "<M-l>";
+            accept_word = "<M-w>";
+            accept_line = "<M-j>";
+            next = "<M-n>";
+            prev = "<M-p>";
+            dismiss = "<C-]>";
+          };
+        };
+        panel = {
+          enabled = false;
+        };
+      };
+    };
+
+    */
+    # GitHub Copilot Chat
     copilot-chat = {
       enable = true;
       settings = {
@@ -55,27 +60,29 @@
   };
 
   keymaps = [
-#     # Copilot inline suggestion keymap: accept with Tab if visible, fallback to normal Tab
-#     {
-#       mode = "i";
-#       key = "<Tab>";
-#       action.__raw = ''
-#         function()
-#           local suggestion = package.loaded["copilot.suggestion"] or (pcall(require, "copilot.suggestion") and require("copilot.suggestion"))
-#           if suggestion and suggestion.is_visible() then
-#             suggestion.accept()
-#           else
-#             vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, false, true), "n", false)
-#           end
-#         end
-#       '';
-#       options = {
-#         silent = true;
-#         desc = "Copilot accept suggestion or Tab";
-#       };
-#     }
-#
-#    # CopilotChat keymaps
+    /*
+    # Copilot inline suggestion keymap: accept with Tab if visible, fallback to normal Tab
+    {
+      mode = "i";
+      key = "<Tab>";
+      action.__raw = ''
+        function()
+          local suggestion = package.loaded["copilot.suggestion"] or (pcall(require, "copilot.suggestion") and require("copilot.suggestion"))
+          if suggestion and suggestion.is_visible() then
+            suggestion.accept()
+          else
+            vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, false, true), "n", false)
+          end
+        end
+      '';
+      options = {
+        silent = true;
+        desc = "Copilot accept suggestion or Tab";
+      };
+    }
+
+    */
+    # CopilotChat keymaps
     {
       mode = [
         "n"
