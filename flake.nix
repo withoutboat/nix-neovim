@@ -118,7 +118,6 @@
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
                     config.allowUnfreePackages = allowedUnfreePackages;
-                    overlays = [ copilotLuaSourceOverlay ];
                   };
                   imports = [
                     ./modules
