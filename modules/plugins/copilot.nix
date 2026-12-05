@@ -1,10 +1,22 @@
-{ ... }:
+{ pkgs, ... }:
 
+let
+  copilotLua = pkgs.vimPlugins.copilot-lua.overrideAttrs (_: {
+    version = "3.2.6";
+    src = pkgs.fetchFromGitHub {
+      owner = "zbirenbaum";
+      repo = "copilot.lua";
+      tag = "v3.2.6";
+      hash = "sha256-yw3KrsbRPtdoaCZ6SUEjaKR5uo3f8gvDv22lqNmPCSs=";
+    };
+  });
+in
 {
   plugins = {
     # GitHub Copilot (core & inline ghost text suggestions)
     copilot-lua = {
       enable = true;
+      package = copilotLua;
       settings = {
         suggestion = {
           enabled = true;
