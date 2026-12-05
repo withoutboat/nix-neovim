@@ -89,7 +89,7 @@
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
                     config.allowUnfreePackages = allowedUnfreePackages;
-                    };
+                  };
                   imports = [
                     ./modules
                   ];
