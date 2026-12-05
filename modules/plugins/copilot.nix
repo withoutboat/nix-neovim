@@ -5,6 +5,7 @@
     # GitHub Copilot (core & inline ghost text suggestions)
     copilot-lua = {
       enable = true;
+      package = copilotLua;
       settings = {
         suggestion = {
           enabled = true;
