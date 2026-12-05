@@ -24,27 +24,13 @@
 
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
-      # CopilotChat-nvim in older nixpkgs revisions depends on copilot.lua
-      # 3.0.4, whose fixed-output hash no longer matches the upstream source.
-      # Pin the known-good source and explicitly reconnect CopilotChat to the
-      # overlaid package so its transitive dependency uses the same version.
+      # Keep the nixpkgs-provided copilot.lua 3.0.4. Its legacy postInstall
+      # substitution references a path absent from the fetched source, so skip
+      # that optional patch step rather than changing the plugin version.
       copilotLuaOverlay = final: prev: {
         vimPlugins = prev.vimPlugins // {
           copilot-lua = prev.vimPlugins.copilot-lua.overrideAttrs (old: {
-            version = "3.2.6";
-            src = final.fetchFromGitHub {
-              owner = "zbirenbaum";
-              repo = "copilot.lua";
-              tag = "v3.2.6";
-              hash = "sha256-yw3KrsbRPtdoaCZ6SUEjaKR5uo3f8gvDv22lqNmPCSs=";
-            };
-          });
-
-          CopilotChat-nvim = prev.vimPlugins.CopilotChat-nvim.overrideAttrs (old: {
-            dependencies = with final.vimPlugins; [
-              copilot-lua
-              plenary-nvim
-            ];
+            postInstall = "";
           });
         };
       };
@@ -61,7 +47,6 @@
         let
           pkgs = import nixpkgs {
             inherit system;
-            overlays = [ copilotLuaOverlay ];
             config.allowUnfreePackages = allowedUnfreePackages;
           };
         in
@@ -116,7 +101,6 @@
                   # unfree packages explicitly required by this configuration.
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
-                    overlays = [ copilotLuaOverlay ];
                     config.allowUnfreePackages = allowedUnfreePackages;
                   };
                   imports = [
