@@ -1,8 +1,18 @@
-{ ... }:
+{ pkgs, ... }:
 {
   plugins = {
     # GitHub Copilot (core & inline ghost text suggestions)
     copilot-lua = {
+      # nixpkgs' v3.0.4 tag-based source hash no longer matches the archive
+      # currently served by GitHub. Pin the tag's current commit and hash.
+      package = pkgs.vimPlugins.copilot-lua.overrideAttrs (oldAttrs: {
+        src = pkgs.fetchFromGitHub {
+          owner = "zbirenbaum";
+          repo = "copilot.lua";
+          rev = "9d391a02dc0281713cbb7c3bc87cdd38287b92eb";
+          hash = "sha256-kDQOm7/N6T7wOw1JlkcxNMnQrDE4oTRyGCZkvT8HZQw=";
+        };
+      });
       enable = true;
       settings = {
         suggestion = {
