@@ -38,6 +38,10 @@
               tag = "v3.2.6";
               hash = "sha256-yw3KrsbRPtdoaCZ6SUEjaKR5uo3f8gvDv22lqNmPCSs=";
             };
+            # The old nixpkgs build hook patches the 3.0.4 source layout.
+            # copilot.lua 3.2.6 no longer contains that path, and upstream's
+            # current package definition does not carry this legacy hook.
+            postInstall = "";
           });
 
           CopilotChat-nvim = prev.vimPlugins.CopilotChat-nvim.overrideAttrs (old: {
@@ -72,7 +76,7 @@
           ];
         }).config.build.package;
 
-      # Evaluates nixvim test derivation for flake check
+      # Evaluates nixvim test derivation for a given system
       mkNixvimTest =
         system:
         let
@@ -160,5 +164,5 @@
 
       # Direct NixVim module export for standalone eval reuse
       nixvimModules.default = ./modules;
-    };
+    }
 }
