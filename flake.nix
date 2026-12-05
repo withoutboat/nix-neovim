@@ -47,6 +47,7 @@
         let
           pkgs = import nixpkgs {
             inherit system;
+            overlays = [ copilotLuaOverlay ];
             config.allowUnfreePackages = allowedUnfreePackages;
           };
         in
@@ -101,6 +102,7 @@
                   # unfree packages explicitly required by this configuration.
                   nixpkgs = {
                     useGlobalPackages = lib.mkForce false;
+                    overlays = [ copilotLuaOverlay ];
                     config.allowUnfreePackages = allowedUnfreePackages;
                   };
                   imports = [
