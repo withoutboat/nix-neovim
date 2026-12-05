@@ -1,5 +1,6 @@
 { pkgs, ... }:
 
+/*
 let
   copilotLua = pkgs.vimPlugins.copilot-lua.overrideAttrs (_: {
     version = "3.2.6";
@@ -11,8 +12,10 @@ let
     };
   });
 in
+*/
 {
   plugins = {
+    /*
     # GitHub Copilot (core & inline ghost text suggestions)
     copilot-lua = {
       enable = true;
@@ -38,6 +41,7 @@ in
       };
     };
 
+    */
     # GitHub Copilot Chat
     copilot-chat = {
       enable = true;
@@ -56,6 +60,7 @@ in
   };
 
   keymaps = [
+    /*
     # Copilot inline suggestion keymap: accept with Tab if visible, fallback to normal Tab
     {
       mode = "i";
@@ -76,6 +81,7 @@ in
       };
     }
 
+    */
     # CopilotChat keymaps
     {
       mode = [
